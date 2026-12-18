@@ -2837,6 +2837,25 @@ img.gallery-real-img,
     transform: translateZ(0) !important;
 }
 
+/* ═══ Accesibilidad: foco visible (WCAG 2.4.7) ═══ */
+*:focus-visible {
+    outline: 2px solid var(--turquoise) !important;
+    outline-offset: 3px;
+}
+.hero-panel:focus-visible,
+.project-card:focus-visible {
+    outline-offset: -4px;
+}
+
+/* ═══ Accesibilidad: menú cerrado fuera del orden de tabulación ═══ */
+.floating-menu-overlay {
+    visibility: hidden;
+    transition: clip-path 0.6s var(--ease-out-expo), background var(--transition-theme), visibility 0s linear 0.6s;
+}
+.floating-menu-overlay.is-open {
+    visibility: visible;
+    transition: clip-path 0.6s var(--ease-out-expo), background var(--transition-theme), visibility 0s;
+}
 </style>
 </head>
 <body>
@@ -2908,7 +2927,7 @@ img.gallery-real-img,
         </div>
     </button>
 
-    <button class="floating-menu-trigger" id="menuTrigger" data-cursor="hover">
+    <button class="floating-menu-trigger" id="menuTrigger" data-cursor="hover" aria-expanded="false" aria-controls="menuOverlay">
         <span>Menú</span>
         <div class="menu-icon"><span class="menu-line"></span><span class="menu-line"></span></div>
     </button>
@@ -2917,7 +2936,7 @@ img.gallery-real-img,
         <span class="arrow">←</span><span>Volver</span>
     </button>
 
-    <nav class="floating-menu-overlay" id="menuOverlay">
+    <nav class="floating-menu-overlay" id="menuOverlay" aria-label="Menú principal">
         <div class="floating-menu-links">
             <a href="#" class="floating-menu-link" data-cursor="hover" data-page="home">Home</a>
             <a href="#" class="floating-menu-link" data-cursor="hover" data-page="works">Works</a>
@@ -4647,6 +4666,37 @@ img.gallery-real-img,
         panelRight?.addEventListener('mouseleave', () => panelRight.classList.remove('is-hovered'));
         panelLeft?.addEventListener('click', () => { navigateTo('works', 'grafico'); });
         panelRight?.addEventListener('click', () => { navigateTo('works', 'uxui'); });
+        panelLeft?.addEventListener('focus', () => panelLeft.classList.add('is-hovered'));
+        panelLeft?.addEventListener('blur', () => panelLeft.classList.remove('is-hovered'));
+        panelRight?.addEventListener('focus', () => panelRight.classList.add('is-hovered'));
+        panelRight?.addEventListener('blur', () => panelRight.classList.remove('is-hovered'));
+
+        // ═══════════════════════════════════════════════════════════════════
+        // ACCESIBILIDAD: tarjetas de proyecto y paneles del hero usables con teclado (WCAG 2.1.1)
+        // ═══════════════════════════════════════════════════════════════════
+        const KEYBOARD_CLICKABLE = '.project-card[data-project], .hero-panel[data-category]';
+        function enhanceKeyboardClickables(root = document) {
+            root.querySelectorAll(KEYBOARD_CLICKABLE).forEach(el => {
+                if (el.hasAttribute('tabindex')) return;
+                el.setAttribute('tabindex', '0');
+                el.setAttribute('role', 'link');
+                const title = el.querySelector('.project-card__title, .project-card__name, h3');
+                if (el.classList.contains('hero-panel')) {
+                    el.setAttribute('aria-label', el.dataset.category === 'uxui' ? 'Ver proyectos de Diseño UX/UI' : 'Ver proyectos de Diseño Gráfico');
+                } else if (title) {
+                    el.setAttribute('aria-label', 'Ver proyecto: ' + title.textContent.trim());
+                }
+            });
+        }
+        enhanceKeyboardClickables();
+        new MutationObserver(() => enhanceKeyboardClickables()).observe(document.body, { childList: true, subtree: true });
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const el = e.target.closest?.(KEYBOARD_CLICKABLE);
+            if (!el || el !== e.target) return;
+            e.preventDefault();
+            el.click();
+        });
         // Immediate LCP Reveal for Hero Text Elements
         panelLeft?.classList.add('is-revealed');
         panelRight?.classList.add('is-revealed');
@@ -5080,8 +5130,35 @@ img.gallery-real-img,
         // MENU
         // ═══════════════════════════════════════════════════════════════════
         let menuOpen = false;
-        function closeMenu() { menuOpen = false; menuTrigger.classList.remove('is-open'); menuOverlay.classList.remove('is-open'); document.body.style.overflow = ''; }
-        menuTrigger.addEventListener('click', () => { menuOpen = !menuOpen; menuTrigger.classList.toggle('is-open', menuOpen); menuOverlay.classList.toggle('is-open', menuOpen); document.body.style.overflow = menuOpen ? 'hidden' : ''; });
+        const menuFocusables = () => [menuTrigger, ...menuOverlay.querySelectorAll('a[href], button')];
+        function openMenu() {
+            menuOpen = true;
+            menuTrigger.classList.add('is-open'); menuOverlay.classList.add('is-open');
+            menuTrigger.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => menuOverlay.querySelector('.floating-menu-link')?.focus());
+        }
+        function closeMenu(returnFocus = false) {
+            const wasOpen = menuOpen;
+            menuOpen = false;
+            menuTrigger.classList.remove('is-open'); menuOverlay.classList.remove('is-open');
+            menuTrigger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+            if (wasOpen && returnFocus) menuTrigger.focus();
+        }
+        menuTrigger.addEventListener('click', () => { menuOpen ? closeMenu(true) : openMenu(); });
+        // Escape cierra el menú y Tab se mantiene dentro de él mientras está abierto
+        document.addEventListener('keydown', (e) => {
+            if (!menuOpen) return;
+            if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); return; }
+            if (e.key === 'Tab') {
+                const items = menuFocusables();
+                const first = items[0], last = items[items.length - 1];
+                if (!items.includes(document.activeElement)) { e.preventDefault(); first.focus(); }
+                else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        });
 
         // ═══════════════════════════════════════════════════════════════════
         // SCROLL REVEAL
@@ -5182,36 +5259,27 @@ img.gallery-real-img,
             const message  = document.getElementById('formMessage')?.value || '';
 
             try {
-                const res = await fetch('https://formsubmit.co/ajax/luisarraez66@gmail.com', {
+                const res = await fetch('/mail.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({
-                        _subject: `Nuevo contacto de ${name} - rokoarraez.com`,
-                        nombre:   name,
-                        email:    email,
-                        telefono: phone,
-                        proyecto: project,
-                        interes:  interest,
-                        prioridad:priority,
-                        web:      website,
-                        mensaje:  message,
-                        _template: 'table',
-                        _captcha: 'false'
+                        nombre: name, email, telefono: phone, proyecto: project,
+                        interes: interest, prioridad: priority, web: website, mensaje: message
                     })
                 });
                 const data = await res.json();
-                console.log('Formsubmit response:', data);
+                console.log('Mail response:', data);
 
-                if (data.success === 'true' || data.success === true) {
+                if (data.success) {
                     contactForm.style.display = 'none';
                     formSuccess?.classList.add('is-visible');
                 } else {
                     if (submitBtn) submitBtn.disabled = false;
                     if (submitText) submitText.textContent = 'Enviar mensaje';
-                    alert('No se pudo enviar el mensaje. Escríbenos a luisarraez66@gmail.com');
+                    alert('No se pudo enviar: ' + (data.message || 'Intenta de nuevo'));
                 }
             } catch (err) {
-                console.error('Form error:', err);
+                console.error('Error:', err);
                 if (submitBtn) submitBtn.disabled = false;
                 if (submitText) submitText.textContent = 'Enviar mensaje';
                 alert('Error de conexión. Escríbenos directamente a luisarraez66@gmail.com');
@@ -5292,36 +5360,27 @@ img.gallery-real-img,
             const messageBio  = document.getElementById('formMessageBio')?.value || '';
 
             try {
-                const res = await fetch('https://formsubmit.co/ajax/luisarraez66@gmail.com', {
+                const res = await fetch('/mail.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({
-                        _subject: `Nuevo contacto de ${nameBio} - System Bio rokoarraez.com`,
-                        nombre:   nameBio,
-                        email:    emailBio,
-                        telefono: phoneBio,
-                        proyecto: projectBio,
-                        interes:  interestBio,
-                        prioridad:priorityBio,
-                        web:      websiteBio,
-                        mensaje:  messageBio,
-                        _template: 'table',
-                        _captcha: 'false'
+                        nombre: nameBio, email: emailBio, telefono: phoneBio, proyecto: projectBio,
+                        interes: interestBio, prioridad: priorityBio, web: websiteBio, mensaje: messageBio
                     })
                 });
                 const data = await res.json();
-                console.log('Formsubmit Bio response:', data);
+                console.log('Mail Bio response:', data);
 
-                if (data.success === 'true' || data.success === true) {
+                if (data.success) {
                     contactFormBio.style.display = 'none';
                     formSuccessBio?.classList.add('is-visible');
                 } else {
                     if (submitBtn) submitBtn.disabled = false;
                     if (submitText) submitText.textContent = 'Enviar mensaje';
-                    alert('No se pudo enviar el mensaje. Escríbenos a luisarraez66@gmail.com');
+                    alert('No se pudo enviar: ' + (data.message || 'Intenta de nuevo'));
                 }
             } catch (err) {
-                console.error('Form Bio error:', err);
+                console.error('Error Bio:', err);
                 if (submitBtn) submitBtn.disabled = false;
                 if (submitText) submitText.textContent = 'Enviar mensaje';
                 alert('Error de conexión. Escríbenos directamente a luisarraez66@gmail.com');
