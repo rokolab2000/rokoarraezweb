@@ -3,10 +3,26 @@
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    # Dejar pasar la validación de certificados SSL (Let's Encrypt / AutoSSL)
+    # (En ambas reglas se deja pasar /.well-known/ para que se renueve el SSL)
+    # www -> dominio principal (una sola versión del sitio para Google)
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1%{REQUEST_URI} [L,R=301]
     RewriteCond %{REQUEST_URI} !^/\.well-known/
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # /index.html -> / (evita contenido duplicado)
+    RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+    RewriteRule ^index\.html$ / [L,R=301]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 1b. SEO: versiones antiguas del portafolio fuera de Google
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    <FilesMatch "^(creative-portfolio|roko-portfolio.*)\.html$">
+        Header set X-Robots-Tag "noindex, follow"
+    </FilesMatch>
 </IfModule>
 
 # ----------------------------------------------------------------------
