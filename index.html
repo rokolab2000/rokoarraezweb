@@ -1485,58 +1485,76 @@
         .services-section__header { margin-bottom: 64px; }
         .services-section__label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-meta); margin-bottom: 16px; transition: color var(--transition-theme); }
         .services-section__title { font-size: var(--size-section); font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; transition: color var(--transition-theme); }
-        .services-grid { display: grid; grid-template-columns: 1fr; gap: 48px; max-width: 1280px; }
+        .services-section { --svc-muted: rgba(10,10,15,0.68); }
+        [data-theme="dark"] .services-section { --svc-muted: rgba(255,255,255,0.66); }
+        .services-section__intro { margin-top: 24px; max-width: 560px; font-size: 15px; line-height: 1.7; color: var(--svc-muted); transition: color var(--transition-theme); }
+        .services-section__link { color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+        .services-section__link:hover { color: var(--turquoise); }
+        .services-grid { display: grid; grid-template-columns: 1fr; gap: 48px; max-width: 1280px; align-items: start; }
         @media (min-width: 768px) { .services-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
-        .services-column__header { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border-base); transition: border-color var(--transition-theme); }
+        .services-column__header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--border-base); transition: border-color var(--transition-theme); }
         .services-column__dot { width: 8px; height: 8px; border-radius: 50%; animation: blink 1.5s step-end infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
         .services-column__dot--turquoise { background: var(--turquoise); }
         .services-column__dot--purple { background: var(--purple); }
         .services-column__name { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); transition: color var(--transition-theme); }
-        
-        .service-row { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border-subtle); overflow: hidden; transition: border-color var(--transition-theme); }
-        .service-row__fill { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease-out, background var(--transition-theme); }
+
+        /* Servicio desplegable: toda la fila es un botón (teclado, táctil y lector de pantalla) */
+        .service-item { border-bottom: 1px solid var(--border-subtle); transition: border-color var(--transition-theme); }
+        .service-item__heading { margin: 0; font: inherit; }
+        .service-item__toggle { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 16px 4px; background: none; border: 0; color: var(--text-primary); font: inherit; text-align: left; overflow: hidden; touch-action: manipulation; }
+        .service-row__fill { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease-out, background var(--transition-theme); }
         .service-row--turquoise .service-row__fill { background: var(--service-fill-turquoise); }
         .service-row--purple .service-row__fill { background: var(--service-fill-purple); }
-        .service-row:hover .service-row__fill { transform: scaleX(1); }
-        .service-row__number { font-size: 11px; color: var(--text-meta); margin-right: 16px; position: relative; z-index: 1; transition: color var(--transition-theme); }
-        .service-row__name { flex: 1; font-size: 14px; position: relative; z-index: 1; transition: color 0.2s ease; }
-        .service-row--turquoise:hover .service-row__name { color: var(--turquoise); }
-        .service-row--purple:hover .service-row__name { color: var(--purple); }
-        .service-row__price { font-size: 13px; color: var(--text-muted); position: relative; z-index: 1; transition: color 0.2s ease; }
-        .service-row--turquoise:hover .service-row__price { color: var(--turquoise); }
-        .service-row--purple:hover .service-row__price { color: var(--purple); }
+        .service-item__toggle:hover .service-row__fill, .service-item.is-open .service-row__fill { transform: scaleX(1); }
+        .service-row__number { font-size: 11px; color: var(--text-meta); position: relative; z-index: 1; transition: color var(--transition-theme); }
+        .service-item__text { flex: 1; display: flex; flex-direction: column; gap: 4px; position: relative; z-index: 1; }
+        .service-row__name { font-size: 16px; font-weight: 700; transition: color 0.2s ease; }
+        .service-item__sub { font-size: 13px; color: var(--svc-muted); transition: color var(--transition-theme); }
+        .service-row--turquoise .service-item__toggle:hover .service-row__name, .service-row--turquoise.is-open .service-row__name { color: var(--turquoise); }
+        .service-row--purple .service-item__toggle:hover .service-row__name, .service-row--purple.is-open .service-row__name { color: var(--purple-light); }
+        .service-item__icon { position: relative; z-index: 1; flex: none; width: 32px; height: 32px; border: 1px solid var(--border-base); border-radius: 50%; transition: transform 0.3s ease, border-color 0.2s ease, background 0.2s ease; }
+        .service-item__icon::before, .service-item__icon::after { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 1.5px; margin: -0.75px 0 0 -6px; background: currentColor; transition: transform 0.3s ease; }
+        .service-item__icon::after { transform: rotate(90deg); }
+        .service-item.is-open .service-item__icon::after { transform: rotate(0deg); }
+        .service-row--turquoise .service-item__toggle:hover .service-item__icon, .service-row--turquoise.is-open .service-item__icon { border-color: var(--turquoise); color: var(--turquoise); }
+        .service-row--purple .service-item__toggle:hover .service-item__icon, .service-row--purple.is-open .service-item__icon { border-color: var(--purple-light); color: var(--purple-light); }
 
-        .service-row__cta { 
-            font-size: 11px; 
-            font-family: var(--font-mono); 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            letter-spacing: 0.08em; 
-            color: var(--text-primary); 
-            position: relative; 
-            z-index: 2; 
-            padding: 6px 14px; 
-            border-radius: 20px; 
-            border: 1px solid var(--border-base); 
-            background: var(--bg-surface); 
-            text-decoration: none; 
-            transition: all 0.25s ease; 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 4px;
-        }
-        .service-row--turquoise:hover .service-row__cta { 
-            border-color: var(--turquoise); 
-            color: #0b0b12; 
-            background: var(--turquoise); 
-            box-shadow: 0 4px 12px rgba(0, 169, 180, 0.3);
-        }
-        .service-row--purple:hover .service-row__cta { 
-            border-color: var(--purple); 
-            color: #ffffff; 
-            background: var(--purple); 
-            box-shadow: 0 4px 12px rgba(123, 81, 156, 0.3);
+        .service-item__panel-inner { padding: 4px 4px 28px 34px; }
+        .service-item.is-open .service-item__panel-inner { animation: serviceReveal 0.3s ease-out; }
+        @keyframes serviceReveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        .service-item__desc { font-size: 15px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 16px; max-width: 46ch; transition: color var(--transition-theme); }
+        .service-item__label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--svc-muted); margin-bottom: 8px; }
+        .service-item__list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+        .service-item__list li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); transition: color var(--transition-theme); }
+        .service-item__list li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 8px; height: 4px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
+        .service-row--turquoise .service-item__list li::before { color: var(--turquoise); }
+        .service-row--purple .service-item__list li::before { color: var(--purple-light); }
+        .service-item__cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 22px; border-radius: 9999px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+        .service-row--turquoise .service-item__cta { background: var(--turquoise); color: #0b0b12; }
+        .service-row--purple .service-item__cta { background: var(--purple); color: #ffffff; }
+        .service-item__cta:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); filter: brightness(1.05); }
+        .service-item__cta:active { transform: translateY(0); }
+
+        /* Proceso */
+        .services-process { max-width: 1280px; margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--border-base); transition: border-color var(--transition-theme); }
+        .services-process__title { font-size: 12px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--svc-muted); margin-bottom: 32px; }
+        .services-process__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 24px; }
+        @media (min-width: 600px) { .services-process__steps { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1024px) { .services-process__steps { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
+        .services-process__step { display: flex; flex-direction: column; gap: 8px; }
+        .services-process__num { font-size: 11px; color: var(--text-meta); }
+        .services-process__name { font-size: 16px; font-weight: 700; text-transform: uppercase; }
+        .services-process__desc { font-size: 14px; line-height: 1.6; color: var(--svc-muted); max-width: 32ch; transition: color var(--transition-theme); }
+
+        /* Aviso en el formulario cuando llega desde un servicio */
+        .form-service-note { font-size: 13px; color: var(--text-secondary); border-left: 2px solid var(--turquoise); padding: 8px 12px; margin-bottom: 8px; }
+        .form-service-note[hidden] { display: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .services-column__dot { animation: none; }
+            .service-row__fill, .service-item__icon, .service-item__icon::before, .service-item__icon::after, .service-item__cta { transition: none; }
+            .service-item.is-open .service-item__panel-inner { animation: none; }
         }
 
         /* ═══════════════════════════════════════════════════════════════════
@@ -3754,28 +3772,174 @@ img.gallery-real-img,
             <div class="services-section__header scroll-reveal">
                 <div class="services-section__label">// Services_Matrix</div>
                 <h2 class="services-section__title">Servicios</h2>
+                <p class="services-section__intro">Elige un servicio para ver qué incluye y pedir una cotización. ¿No sabes cuál necesitas? <a href="#contact" class="services-section__link" data-service="" data-interest="asesoria" data-cursor="hover">Escríbeme</a> y lo definimos juntos.</p>
             </div>
             <div class="services-grid">
                 <div class="scroll-reveal">
                     <div class="services-column__header">
-                        <div class="services-column__dot services-column__dot--turquoise"></div>
+                        <div class="services-column__dot services-column__dot--turquoise" aria-hidden="true"></div>
                         <span class="services-column__name">_Servicios_Web</span>
                     </div>
-                    <div class="service-row service-row--turquoise" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">01</span><span class="service-row__name">Landing Page</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Landing%20Page" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
-                    <div class="service-row service-row--turquoise" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">02</span><span class="service-row__name">Ecommerce</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Ecommerce" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
-                    <div class="service-row service-row--turquoise" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">03</span><span class="service-row__name">Dashboard UI</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Dashboard%20UI" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
-                    <div class="service-row service-row--turquoise" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">04</span><span class="service-row__name">Design System</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Design%20System" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
+                    <div class="service-item service-row--turquoise">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-web-1-btn" aria-expanded="false" aria-controls="svc-web-1" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">01</span>
+                                <span class="service-item__text"><span class="service-row__name">Landing Page</span><span class="service-item__sub">Para lanzar un producto o campaña</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-web-1" role="region" aria-labelledby="svc-web-1-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">Una página enfocada en un solo objetivo: que tu visitante tome acción.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Estructura y textos orientados a conversión</li><li>Diseño UI responsive, móvil y escritorio</li><li>Desarrollo frontend optimizado con SEO básico</li><li>Formulario o integración de contacto</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Landing Page" data-interest="web-design" data-cursor="hover">Cotizar Landing Page <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-item service-row--turquoise">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-web-2-btn" aria-expanded="false" aria-controls="svc-web-2" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">02</span>
+                                <span class="service-item__text"><span class="service-row__name">Ecommerce</span><span class="service-item__sub">Para vender online</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-web-2" role="region" aria-labelledby="svc-web-2-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">Una tienda pensada para que comprar sea fácil y rápido.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Arquitectura de catálogo y fichas de producto</li><li>Carrito y checkout simplificados</li><li>Diseño responsive con foco en móvil</li><li>Guía para cargar y gestionar productos</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Ecommerce" data-interest="web-design" data-cursor="hover">Cotizar Ecommerce <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-item service-row--turquoise">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-web-3-btn" aria-expanded="false" aria-controls="svc-web-3" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">03</span>
+                                <span class="service-item__text"><span class="service-row__name">Dashboard UI</span><span class="service-item__sub">Para productos SaaS y plataformas internas</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-web-3" role="region" aria-labelledby="svc-web-3-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">Interfaces que convierten datos complejos en decisiones claras.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Investigación de usuarios y flujos</li><li>Arquitectura de información y wireframes</li><li>UI de alta fidelidad y visualización de datos</li><li>Prototipo interactivo para validar</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Dashboard UI" data-interest="app-design" data-cursor="hover">Cotizar Dashboard UI <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-item service-row--turquoise">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-web-4-btn" aria-expanded="false" aria-controls="svc-web-4" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">04</span>
+                                <span class="service-item__text"><span class="service-row__name">Design System</span><span class="service-item__sub">Para equipos que escalan su producto</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-web-4" role="region" aria-labelledby="svc-web-4-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">Una base de componentes que da coherencia y velocidad a tu equipo.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Auditoría de la interfaz actual</li><li>Tokens de color, tipografía y espaciado</li><li>Librería de componentes en Figma</li><li>Documentación para diseño y desarrollo</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Design System" data-interest="app-design" data-cursor="hover">Cotizar Design System <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="scroll-reveal" style="transition-delay: 0.1s;">
                     <div class="services-column__header">
-                        <div class="services-column__dot services-column__dot--purple"></div>
+                        <div class="services-column__dot services-column__dot--purple" aria-hidden="true"></div>
                         <span class="services-column__name">_Servicios_Branding</span>
                     </div>
-                    <div class="service-row service-row--purple" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">01</span><span class="service-row__name">Plan Básico</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Plan%20B%C3%A1sico%20Branding" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
-                    <div class="service-row service-row--purple" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">02</span><span class="service-row__name">Plan Full</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Plan%20Full%20Branding" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
-                    <div class="service-row service-row--purple" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">03</span><span class="service-row__name">Brand Book</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Brand%20Book" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
-                    <div class="service-row service-row--purple" data-cursor="hover"><div class="service-row__fill"></div><span class="service-row__number">04</span><span class="service-row__name">Identidad Visual</span><a href="mailto:luisarraez66@gmail.com?subject=Solicitud%20de%20Servicio%3A%20Identidad%20Visual" class="service-row__cta" data-cursor="hover">Solicitar Servicio ↗</a></div>
+                    <div class="service-item service-row--purple">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-brand-1-btn" aria-expanded="false" aria-controls="svc-brand-1" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">01</span>
+                                <span class="service-item__text"><span class="service-row__name">Plan Básico</span><span class="service-item__sub">Para marcas que están empezando</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-brand-1" role="region" aria-labelledby="svc-brand-1-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">Lo esencial para salir al mundo con una imagen profesional.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Logotipo y sus variaciones</li><li>Paleta de color y tipografías</li><li>Aplicaciones básicas: redes y tarjeta</li><li>Archivos listos para usar</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Plan Básico" data-interest="branding" data-cursor="hover">Cotizar Plan Básico <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-item service-row--purple">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-brand-2-btn" aria-expanded="false" aria-controls="svc-brand-2" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">02</span>
+                                <span class="service-item__text"><span class="service-row__name">Plan Full</span><span class="service-item__sub">Para marcas que quieren destacar</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-brand-2" role="region" aria-labelledby="svc-brand-2-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">Una identidad completa, con estrategia y aplicaciones.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Todo lo del Plan Básico</li><li>Concepto y estrategia de marca</li><li>Sistema gráfico: patrones e iconografía</li><li>Aplicaciones en papelería, packaging o digital</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Plan Full" data-interest="branding" data-cursor="hover">Cotizar Plan Full <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-item service-row--purple">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-brand-3-btn" aria-expanded="false" aria-controls="svc-brand-3" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">03</span>
+                                <span class="service-item__text"><span class="service-row__name">Brand Book</span><span class="service-item__sub">Para mantener la marca consistente</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-brand-3" role="region" aria-labelledby="svc-brand-3-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">El manual que asegura que tu marca se use siempre bien.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Reglas de uso del logotipo</li><li>Paleta, tipografías y estilo fotográfico</li><li>Ejemplos de usos correctos e incorrectos</li><li>Entrega en PDF listo para compartir</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Brand Book" data-interest="branding" data-cursor="hover">Cotizar Brand Book <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-item service-row--purple">
+                        <h3 class="service-item__heading">
+                            <button type="button" class="service-item__toggle" id="svc-brand-4-btn" aria-expanded="false" aria-controls="svc-brand-4" data-cursor="hover">
+                                <span class="service-row__fill" aria-hidden="true"></span>
+                                <span class="service-row__number" aria-hidden="true">04</span>
+                                <span class="service-item__text"><span class="service-row__name">Identidad Visual</span><span class="service-item__sub">Para renovar una marca existente</span></span>
+                                <span class="service-item__icon" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="service-item__panel" id="svc-brand-4" role="region" aria-labelledby="svc-brand-4-btn" hidden>
+                            <div class="service-item__panel-inner">
+                                <p class="service-item__desc">Rediseño de tu imagen sin perder lo que ya construiste.</p>
+                                <p class="service-item__label">Incluye</p>
+                                <ul class="service-item__list"><li>Diagnóstico de la marca actual</li><li>Propuesta de evolución visual</li><li>Nuevo sistema de identidad</li><li>Plan de transición a los nuevos materiales</li></ul>
+                                <a href="#contact" class="service-item__cta" data-service="Identidad Visual" data-interest="branding" data-cursor="hover">Cotizar Identidad Visual <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+            <div class="services-process scroll-reveal">
+                <h3 class="services-process__title">_Cómo_trabajamos</h3>
+                <ol class="services-process__steps">
+                    <li class="services-process__step"><span class="services-process__num">01</span><span class="services-process__name">Brief</span><span class="services-process__desc">Conversamos tu objetivo, público y alcance.</span></li>
+                    <li class="services-process__step"><span class="services-process__num">02</span><span class="services-process__name">Propuesta</span><span class="services-process__desc">Recibes el plan de trabajo, plazos y presupuesto.</span></li>
+                    <li class="services-process__step"><span class="services-process__num">03</span><span class="services-process__name">Diseño</span><span class="services-process__desc">Avanzamos por etapas, con revisiones contigo.</span></li>
+                    <li class="services-process__step"><span class="services-process__num">04</span><span class="services-process__name">Entrega</span><span class="services-process__desc">Archivos finales y acompañamiento en la puesta en marcha.</span></li>
+                </ol>
             </div>
         </section>
 
@@ -3794,6 +3958,7 @@ img.gallery-real-img,
                 </div>
                 <div class="scroll-reveal" style="transition-delay: 0.1s;">
                     <form class="contact-form" id="contactForm">
+                        <p class="form-service-note" id="formServiceNote" role="status" hidden></p>
                         <input type="hidden" name="access_key" id="web3AccessKey" value="2756865a-6b31-42a5-b8f8-ef2a6cbf21e7">
                         <div class="form-grid-2col">
                             <div class="form-group">
@@ -5545,6 +5710,51 @@ img.gallery-real-img,
         const resetFormBtn = document.getElementById('resetForm');
         
         // Interactivity for Main Form Interest Pills (Multi-select)
+
+        // ═══════════════════════════════════════════════════════════════════
+        // SERVICIOS: acordeón + cotizar desde un servicio
+        // ═══════════════════════════════════════════════════════════════════
+        (function initServices() {
+            const items = document.querySelectorAll('#services .service-item');
+            function setOpen(item, open) {
+                const btn = item.querySelector('.service-item__toggle');
+                const panel = item.querySelector('.service-item__panel');
+                item.classList.toggle('is-open', open);
+                btn.setAttribute('aria-expanded', String(open));
+                panel.hidden = !open;
+            }
+            items.forEach(item => {
+                item.querySelector('.service-item__toggle').addEventListener('click', () => {
+                    const willOpen = !item.classList.contains('is-open');
+                    items.forEach(other => { if (other !== item) setOpen(other, false); });
+                    setOpen(item, willOpen);
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                const trigger = e.target.closest('#services [data-interest]');
+                if (!trigger) return;
+                e.preventDefault();
+                const service = trigger.dataset.service || '';
+                const interest = trigger.dataset.interest;
+                const pills = document.querySelectorAll('#interestPills .form-pill');
+                const hidden = document.getElementById('formInterest');
+                pills.forEach(p => p.classList.toggle('is-active', p.dataset.value === interest));
+                if (hidden) hidden.value = interest || '';
+                const msg = document.getElementById('formMessage');
+                if (msg && service && !msg.value.trim()) msg.value = `Hola Roko, me interesa el servicio «${service}». `;
+                const note = document.getElementById('formServiceNote');
+                if (note) {
+                    note.textContent = service ? `Servicio seleccionado: ${service}. Completa tus datos y te respondo con una propuesta.` : 'Cuéntame qué necesitas y te ayudo a definir el servicio adecuado.';
+                    note.hidden = false;
+                }
+                const contact = document.getElementById('contact');
+                const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                contact?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+                setTimeout(() => document.getElementById('formName')?.focus({ preventScroll: true }), reduce ? 0 : 700);
+            });
+        })();
+
         const interestPills = document.querySelectorAll('#interestPills .form-pill');
         const hiddenInterest = document.getElementById('formInterest');
         interestPills.forEach(pill => {
@@ -5632,6 +5842,7 @@ img.gallery-real-img,
             contactForm?.reset();
             // Reset pills
             interestPills.forEach(p => p.classList.remove('is-active'));
+            document.getElementById('formServiceNote')?.setAttribute('hidden', '');
             priorityPills.forEach(p => p.classList.remove('is-active'));
             if (hiddenInterest) hiddenInterest.value = '';
             if (hiddenPriority) hiddenPriority.value = '';
