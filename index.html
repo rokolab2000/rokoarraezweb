@@ -117,7 +117,7 @@
           "@type": "ItemList",
           "@id": "https://rokoarraez.com/#portfolio-projects",
           "name": "Proyectos de Luis Roko Arraez",
-          "numberOfItems": 20,
+          "numberOfItems": 19,
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -469,24 +469,6 @@
             {
               "@type": "ListItem",
               "position": 19,
-              "item": {
-                "@type": "CreativeWork",
-                "name": "App Banca Digital",
-                "creator": {
-                  "@id": "https://rokoarraez.com/#person"
-                },
-                "genre": "UX/UI",
-                "dateCreated": "2024",
-                "sourceOrganization": {
-                  "@type": "Organization",
-                  "name": "Banco Nacional"
-                },
-                "description": "Diseño de experiencia completa para aplicación de banca móvil."
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 20,
               "item": {
                 "@type": "CreativeWork",
                 "name": "Escapel",
@@ -2317,6 +2299,7 @@
             color: var(--turquoise);
         }
 
+        .project-card[hidden] { display: none !important; }
         .pagination-thumb--empty { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.05em; color: var(--text-secondary); background: var(--bg-elevated); }
         .pagination-link--prev:hover .pagination-thumb-container {
             border-color: var(--purple);
@@ -3742,7 +3725,7 @@ img.gallery-real-img,
                     </div>
                     <div class="project-card__action"><span>View</span><span class="project-card__arrow">→</span></div>
                 </article>
-                <article class="project-card project-card--turquoise" data-cursor="view" data-project="app-banca" data-color="turquoise">
+                <article class="project-card project-card--turquoise" data-cursor="view" data-project="app-banca" data-color="turquoise" hidden>
                     <div class="project-card__fill"></div>
                     <div class="project-card__content">
                         <div class="project-card__meta">
@@ -4117,7 +4100,7 @@ img.gallery-real-img,
 <article class="project-card project-card--turquoise scroll-reveal" data-cursor="view" data-project="rei-verde" data-color="turquoise"><div class="project-card__fill"></div><div class="project-card__content"><div class="project-card__meta"><span class="project-card__year">2024</span><span class="project-card__category project-card__category--turquoise">Diseño UX/UI</span></div><h3 class="project-card__title">Yerbamatereiverde.cl</h3><p class="project-card__desc">Tienda e-commerce de mate importado de Brasil y estrategia de marca.</p></div><div class="project-card__action"><span>View</span><span class="project-card__arrow">→</span></div></article>
 <article class="project-card project-card--turquoise scroll-reveal" data-cursor="view" data-project="strigtech" data-color="turquoise"><div class="project-card__fill"></div><div class="project-card__content"><div class="project-card__meta"><span class="project-card__year">2025</span><span class="project-card__category project-card__category--turquoise">Diseño UX/UI</span></div><h3 class="project-card__title">Strigtech</h3><p class="project-card__desc">Plataforma e-commerce B2B de tecnología y sistema de cotización mayorista.</p></div><div class="project-card__action"><span>View</span><span class="project-card__arrow">→</span></div></article>
 <article class="project-card project-card--turquoise scroll-reveal" data-cursor="view" data-project="crowds" data-color="turquoise"><div class="project-card__fill"></div><div class="project-card__content"><div class="project-card__meta"><span class="project-card__year">2024</span><span class="project-card__category project-card__category--turquoise">Diseño UX/UI</span></div><h3 class="project-card__title">Crowds</h3><p class="project-card__desc">Plataforma de geointeligencia y visualización de Big Data para Entel Digital.</p></div><div class="project-card__action"><span>View</span><span class="project-card__arrow">→</span></div></article>
-                    <article class="project-card project-card--turquoise scroll-reveal" data-cursor="view" data-project="app-banca" data-color="turquoise"><div class="project-card__fill"></div><div class="project-card__content"><div class="project-card__meta"><span class="project-card__year">2024</span><span class="project-card__category project-card__category--turquoise">UX/UI</span></div><h3 class="project-card__title">App Banca Digital</h3><p class="project-card__desc">Diseño de experiencia para banca móvil.</p></div><div class="project-card__action"><span>View</span><span class="project-card__arrow">→</span></div></article>
+                    <article class="project-card project-card--turquoise scroll-reveal" data-cursor="view" data-project="app-banca" data-color="turquoise" hidden><div class="project-card__fill"></div><div class="project-card__content"><div class="project-card__meta"><span class="project-card__year">2024</span><span class="project-card__category project-card__category--turquoise">UX/UI</span></div><h3 class="project-card__title">App Banca Digital</h3><p class="project-card__desc">Diseño de experiencia para banca móvil.</p></div><div class="project-card__action"><span>View</span><span class="project-card__arrow">→</span></div></article>
                     <article class="project-card project-card--turquoise scroll-reveal" data-cursor="view" data-project="escapel" data-color="turquoise"><div class="project-card__fill"></div><div class="project-card__content"><div class="project-card__meta"><span class="project-card__year">2018</span><span class="project-card__category project-card__category--turquoise">Diseño UX/UI</span></div><h3 class="project-card__title">Escapel</h3><p class="project-card__desc">Diseño web UX/UI y banners informativos de marca.</p></div><div class="project-card__action"><span>View</span><span class="project-card__arrow">→</span></div></article>
                 </section>
             </div>
@@ -4662,6 +4645,7 @@ img.gallery-real-img,
                 ] 
             },
             'app-banca': { 
+                hidden: true, // Oculto hasta tener imágenes reales: quitar esta línea y el atributo hidden de sus tarjetas para mostrarlo
                 title: 'App Banca Digital', 
                 category: 'UX/UI', 
                 categoryType: 'turquoise', 
@@ -5297,7 +5281,7 @@ img.gallery-real-img,
             const color = project.categoryType;
             
             // Calculate pagination
-            const keys = Object.keys(projects);
+            const keys = Object.keys(projects).filter(k => !projects[k].hidden || k === projectId);
             const index = keys.indexOf(projectId);
             const prevIndex = (index - 1 + keys.length) % keys.length;
             const nextIndex = (index + 1) % keys.length;
