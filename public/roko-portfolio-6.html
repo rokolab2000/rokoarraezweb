@@ -2317,6 +2317,7 @@
             color: var(--turquoise);
         }
 
+        .pagination-thumb--empty { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.05em; color: var(--text-secondary); background: var(--bg-elevated); }
         .pagination-link--prev:hover .pagination-thumb-container {
             border-color: var(--purple);
             box-shadow: 0 4px 12px rgba(147, 51, 234, 0.15);
@@ -5304,6 +5305,7 @@ img.gallery-real-img,
             const nextId = keys[nextIndex];
             const prevName = projects[prevId].title;
             const nextName = projects[nextId].title;
+            const initialsOf = (t) => String(t || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
             const prevThumb = projects[prevId].previewImage || (projects[prevId].gallery && projects[prevId].gallery[0] && projects[prevId].gallery[0].image) || '';
             const nextThumb = projects[nextId].previewImage || (projects[nextId].gallery && projects[nextId].gallery[0] && projects[nextId].gallery[0].image) || '';
             
@@ -5543,7 +5545,7 @@ img.gallery-real-img,
                         <!-- Navegación: ANTERIOR / SIGUIENTE con nombres de proyectos -->
                         <a href="#" class="pagination-link pagination-link--prev" data-target-id="${prevId}" data-cursor="hover">
                             <div class="pagination-thumb-container">
-                                <img class="pagination-thumb" src="${escapeHTML(prevThumb)}" alt="${escapeHTML(prevName)}">
+                                ${prevThumb ? `<img class="pagination-thumb" src="${escapeHTML(prevThumb)}" alt="" loading="lazy">` : `<span class="pagination-thumb pagination-thumb--empty" aria-hidden="true">${escapeHTML(initialsOf(prevName))}</span>`}
                             </div>
                             <div class="pagination-text-container">
                                 <span class="pagination-label">← Anterior</span>
@@ -5557,7 +5559,7 @@ img.gallery-real-img,
                                 <span class="pagination-name">${escapeHTML(nextName)}</span>
                             </div>
                             <div class="pagination-thumb-container">
-                                <img class="pagination-thumb" src="${escapeHTML(nextThumb)}" alt="${escapeHTML(nextName)}">
+                                ${nextThumb ? `<img class="pagination-thumb" src="${escapeHTML(nextThumb)}" alt="" loading="lazy">` : `<span class="pagination-thumb pagination-thumb--empty" aria-hidden="true">${escapeHTML(initialsOf(nextName))}</span>`}
                             </div>
                         </a>
                     </nav>
