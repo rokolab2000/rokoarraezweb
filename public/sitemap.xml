@@ -3,9 +3,10 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rokoarraez.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://rokoarraez.com/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://rokoarraez.com/roko_bio_avatar.jpg</image:loc></image:image>
     <image:image><image:loc>https://rokoarraez.com/crowds-login.webp</image:loc></image:image>
+    <image:image><image:loc>https://rokoarraez.com/rei-verde-cover.webp</image:loc></image:image>
   </url>
 </urlset>
