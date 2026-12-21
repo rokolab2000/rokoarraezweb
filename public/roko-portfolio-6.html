@@ -1547,6 +1547,13 @@
         .services-process__name { font-size: 16px; font-weight: 700; text-transform: uppercase; }
         .services-process__desc { font-size: 14px; line-height: 1.6; color: var(--svc-muted); max-width: 32ch; transition: color var(--transition-theme); }
 
+        /* CTA de auditoría en el detalle de proyecto */
+        .project-detail__cta-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 14px 32px; border-radius: 9999px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; touch-action: manipulation; transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+        .project-detail__cta-btn--turquoise { background: var(--turquoise); color: #0b0b12; }
+        .project-detail__cta-btn--purple { background: var(--purple); color: #ffffff; }
+        .project-detail__cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); filter: brightness(1.05); }
+        .project-detail__cta-btn:active { transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) { .project-detail__cta-btn { transition: none; } .project-detail__cta-btn:hover { transform: none; } }
         /* Aviso en el formulario cuando llega desde un servicio */
         .form-service-note { font-size: 13px; color: var(--text-secondary); border-left: 2px solid var(--turquoise); padding: 8px 12px; margin-bottom: 8px; }
         .form-service-note[hidden] { display: none; }
@@ -5525,9 +5532,9 @@ img.gallery-real-img,
                         <h2 style="font-size: 26px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; line-height: 1.3;">¿Quieres impulsar la conversión y el valor visual de tu proyecto?</h2>
                         <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 32px; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6;">Agenda una auditoría gratuita de 30 minutos y descubre las oportunidades con mayor impacto para tu proyecto.</p>
                         <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-                            <a href="mailto:luisarraez66@gmail.com?subject=Agenda%20Auditor%C3%ADa%20Gratuita%20de%2030%20minutos" class="cta-button cta-button--primary" data-cursor="hover" style="display: inline-flex; align-items: center; gap: 8px; padding: 16px 36px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 30px; text-decoration: none;">
-                                <span>Agendar Auditoría Gratuita (30 min)</span>
-                                <span>↗</span>
+                            <a href="#contact" class="project-detail__cta-btn project-detail__cta-btn--${color}" data-interest="asesoria" data-service="Auditoría gratuita (30 min)" data-project="${escapeHTML(project.title)}" data-cursor="hover">
+                                <span>Agendar auditoría gratuita (30 min)</span>
+                                <span aria-hidden="true">→</span>
                             </a>
                         </div>
                     </section>
@@ -5732,26 +5739,37 @@ img.gallery-real-img,
             });
 
             document.addEventListener('click', (e) => {
-                const trigger = e.target.closest('#services [data-interest]');
+                const trigger = e.target.closest('#services [data-interest], .project-detail__cta-btn');
                 if (!trigger) return;
                 e.preventDefault();
                 const service = trigger.dataset.service || '';
+                const fromProject = trigger.dataset.project || '';
                 const interest = trigger.dataset.interest;
                 const pills = document.querySelectorAll('#interestPills .form-pill');
                 const hidden = document.getElementById('formInterest');
                 pills.forEach(p => p.classList.toggle('is-active', p.dataset.value === interest));
                 if (hidden) hidden.value = interest || '';
                 const msg = document.getElementById('formMessage');
-                if (msg && service && !msg.value.trim()) msg.value = `Hola Roko, me interesa el servicio «${service}». `;
+                if (msg && service && !msg.value.trim()) {
+                    msg.value = fromProject
+                        ? `Hola Roko, quiero agendar la auditoría gratuita de 30 minutos (vengo del proyecto «${fromProject}»). Mi proyecto es: `
+                        : `Hola Roko, me interesa el servicio «${service}». `;
+                }
                 const note = document.getElementById('formServiceNote');
                 if (note) {
-                    note.textContent = service ? `Servicio seleccionado: ${service}. Completa tus datos y te respondo con una propuesta.` : 'Cuéntame qué necesitas y te ayudo a definir el servicio adecuado.';
+                    note.textContent = fromProject
+                        ? 'Auditoría gratuita de 30 minutos: cuéntame sobre tu proyecto y te escribo para coordinar el horario.'
+                        : service ? `Servicio seleccionado: ${service}. Completa tus datos y te respondo con una propuesta.` : 'Cuéntame qué necesitas y te ayudo a definir el servicio adecuado.';
                     note.hidden = false;
                 }
-                const contact = document.getElementById('contact');
                 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                contact?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-                setTimeout(() => document.getElementById('formName')?.focus({ preventScroll: true }), reduce ? 0 : 700);
+                const goToForm = () => {
+                    document.getElementById('contact')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+                    setTimeout(() => document.getElementById('formName')?.focus({ preventScroll: true }), reduce ? 0 : 700);
+                };
+                // El formulario vive en la portada: si estamos en otra vista, volver primero
+                if (typeof currentPage !== 'undefined' && currentPage !== 'home') { navigateTo('home'); setTimeout(goToForm, 600); }
+                else goToForm();
             });
         })();
 
