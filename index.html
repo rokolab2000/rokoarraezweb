@@ -1746,16 +1746,27 @@
         /* Filter Tabs */
         .works-page__filters { display: flex; gap: 16px; margin-bottom: 48px; padding: 0 var(--space-container); flex-wrap: wrap; }
         .filter-tab { 
-            padding: 12px 24px; 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 22px; 
             border: 1px solid var(--border-base); 
+            border-radius: 9999px;
             font-size: 12px; 
             letter-spacing: 0.1em; 
             text-transform: uppercase; 
-            transition: all 0.3s ease; 
+            white-space: nowrap;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; 
             background: transparent; 
-            color: var(--text-muted); 
+            color: var(--text-secondary); 
         }
-        .filter-tab:hover { border-color: var(--text-muted); color: var(--text-primary); }
+        .filter-tab:hover { border-color: var(--text-primary); color: var(--text-primary); }
+        .filter-tab:focus-visible { outline: 2px solid var(--turquoise); outline-offset: 3px; }
+        .works-preview__filters { flex-wrap: wrap; row-gap: 10px; }
+        @media (max-width: 480px) { .filter-tab { padding: 0 16px; font-size: 11px; } }
         .filter-tab.is-active { background: var(--text-primary); color: var(--bg-base); border-color: var(--text-primary); }
         .filter-tab.is-active--purple { background: var(--purple); color: #fff; border-color: var(--purple); }
         .filter-tab.is-active--turquoise { background: var(--turquoise); color: #0a0a0f; border-color: var(--turquoise); }
@@ -3516,9 +3527,9 @@ img.gallery-real-img,
 
             <!-- Home Projects Category Filters -->
             <div class="works-preview__filters scroll-reveal" style="margin-bottom: 48px; display: flex; gap: 12px; border-bottom: 1px solid var(--border-base); padding-bottom: 16px; transition: border-color var(--transition-theme);">
-                <button class="filter-tab is-active" data-home-filter="all" data-cursor="hover">Todos</button>
-                <button class="filter-tab" data-home-filter="grafico" data-cursor="hover">Diseño Gráfico</button>
-                <button class="filter-tab" data-home-filter="uxui" data-cursor="hover">Diseño UX / UI</button>
+                <button type="button" class="filter-tab is-active" data-home-filter="all" data-cursor="hover" aria-pressed="true">Todos</button>
+                <button type="button" class="filter-tab" data-home-filter="grafico" data-cursor="hover" aria-pressed="false">Diseño Gráfico</button>
+                <button type="button" class="filter-tab" data-home-filter="uxui" data-cursor="hover" aria-pressed="false">Diseño UX / UI</button>
             </div>
 
             <div class="category-block scroll-reveal" data-home-category="grafico">
@@ -4121,9 +4132,9 @@ img.gallery-real-img,
                 </div>
             </header>
             <div class="works-page__filters" style="margin-top: 32px;">
-                <button class="filter-tab is-active" data-filter="all" data-cursor="hover">Todos</button>
-                <button class="filter-tab" data-filter="grafico" data-cursor="hover">Diseño Gráfico</button>
-                <button class="filter-tab" data-filter="uxui" data-cursor="hover">UX / UI</button>
+                <button type="button" class="filter-tab is-active" data-filter="all" data-cursor="hover" aria-pressed="true">Todos</button>
+                <button type="button" class="filter-tab" data-filter="grafico" data-cursor="hover" aria-pressed="false">Diseño Gráfico</button>
+                <button type="button" class="filter-tab" data-filter="uxui" data-cursor="hover" aria-pressed="false">Diseño UX / UI</button>
             </div>
             <div class="works-page__content">
                 <section class="works-page__section" id="section-grafico" data-category="grafico" data-view="grid">
@@ -5651,13 +5662,13 @@ img.gallery-real-img,
         // ═══════════════════════════════════════════════════════════════════
         function applyFilter(filter) {
             currentFilter = filter;
-            const tabs = document.querySelectorAll('.filter-tab');
+            const tabs = document.querySelectorAll('.filter-tab[data-filter]');
             const sections = document.querySelectorAll('.works-page__section');
-            tabs.forEach(tab => { tab.classList.remove('is-active', 'is-active--purple', 'is-active--turquoise'); if (tab.dataset.filter === filter) { if (filter === 'grafico') { tab.classList.add('is-active--purple'); } else if (filter === 'uxui') { tab.classList.add('is-active--turquoise'); } else { tab.classList.add('is-active'); } } });
+            tabs.forEach(tab => { tab.classList.remove('is-active', 'is-active--purple', 'is-active--turquoise'); tab.setAttribute('aria-pressed', String(tab.dataset.filter === filter)); if (tab.dataset.filter === filter) { if (filter === 'grafico') { tab.classList.add('is-active--purple'); } else if (filter === 'uxui') { tab.classList.add('is-active--turquoise'); } else { tab.classList.add('is-active'); } } });
             sections.forEach(section => { if (filter === 'all') { section.classList.remove('is-hidden'); } else { section.classList.toggle('is-hidden', section.dataset.category !== filter); } });
         }
 
-        document.querySelectorAll('.filter-tab').forEach(tab => { tab.addEventListener('click', () => { applyFilter(tab.dataset.filter); }); });
+        document.querySelectorAll('.filter-tab[data-filter]').forEach(tab => { tab.addEventListener('click', () => { applyFilter(tab.dataset.filter); }); });
         backButton.addEventListener('click', () => navigateTo(currentPage === 'project' ? 'works' : 'home'));
 
         // Botón flotante "Volver a proyectos": aparece al bajar por una ficha y se esconde junto al botón del final
@@ -6073,6 +6084,7 @@ img.gallery-real-img,
                 // Reset active styles
                 homeFilters.forEach(b => {
                     b.classList.remove('is-active', 'is-active--purple', 'is-active--turquoise');
+                    b.setAttribute('aria-pressed', String(b === button));
                 });
                 
                 // Add color coded active style
