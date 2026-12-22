@@ -1354,13 +1354,14 @@
             background: var(--bg-base);
             transition: background var(--transition-theme), border-color var(--transition-theme);
         }
-        .works-preview__header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+        .works-preview__header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 24px; margin-bottom: 64px; }
         .works-preview__label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-meta); margin-bottom: 16px; transition: color var(--transition-theme); }
         .works-preview__title { font-size: var(--size-section); font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; transition: color var(--transition-theme); }
         .works-preview__link { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s ease; display: flex; align-items: center; gap: 8px; }
         .works-preview__link:hover { color: var(--text-primary); }
         .works-preview__link .arrow { transition: transform 0.3s ease; }
         .works-preview__link:hover .arrow { transform: translateX(4px); }
+        .works-preview__link { white-space: nowrap; flex-shrink: 0; min-height: 44px; }
         
         .category-block { margin-bottom: 64px; }
         .category-block__header { 
