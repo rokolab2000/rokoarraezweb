@@ -1110,6 +1110,53 @@
         .back-button .arrow { transition: transform 0.3s ease; }
         .back-button:hover .arrow { transform: translateX(-4px); }
 
+        /* Botón flotante: volver a proyectos (solo en la ficha de un proyecto) */
+        .project-float-back {
+            position: fixed;
+            left: 32px;
+            bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+            z-index: 130;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 0 22px 0 18px;
+            border: 1px solid var(--border-base);
+            border-radius: 9999px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px var(--shadow-color);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            touch-action: manipulation;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo), visibility 0s linear 0.25s, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .project-float-back.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo), visibility 0s, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .project-float-back:hover { background: var(--text-primary); color: var(--bg-base); border-color: var(--text-primary); }
+        .project-float-back:focus-visible { outline: 2px solid var(--turquoise); outline-offset: 3px; }
+        .project-float-back svg { width: 16px; height: 16px; flex: none; transition: transform 0.2s ease; }
+        .project-float-back:hover svg { transform: translateX(-3px); }
+        @media (max-width: 768px) {
+            .project-float-back { left: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); padding: 0 18px 0 14px; font-size: 11px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .project-float-back, .project-float-back.is-visible { transform: none; transition: opacity 0.01s, visibility 0s; }
+            .project-float-back:hover svg { transform: none; }
+        }
+
         /* ═══════════════════════════════════════════════════════════════════
            SPLIT HERO
            ═══════════════════════════════════════════════════════════════════ */
@@ -3284,6 +3331,11 @@ img.gallery-real-img,
 
     <button class="back-button" id="backButton" data-cursor="hover" style="display: none;">
         <span class="arrow">←</span><span>Volver</span>
+    </button>
+
+    <button type="button" class="project-float-back" id="projectFloatBack" data-cursor="hover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Volver a proyectos</span>
     </button>
 
     <nav class="floating-menu-overlay" id="menuOverlay" aria-label="Menú principal">
@@ -5607,6 +5659,25 @@ img.gallery-real-img,
 
         document.querySelectorAll('.filter-tab').forEach(tab => { tab.addEventListener('click', () => { applyFilter(tab.dataset.filter); }); });
         backButton.addEventListener('click', () => navigateTo(currentPage === 'project' ? 'works' : 'home'));
+
+        // Botón flotante "Volver a proyectos": aparece al bajar por una ficha y se esconde junto al botón del final
+        (() => {
+            const btn = document.getElementById('projectFloatBack');
+            if (!btn) return;
+            let ticking = false;
+            const update = () => {
+                ticking = false;
+                let show = currentPage === 'project' && window.scrollY > 480;
+                if (show) {
+                    const end = document.querySelector('#page-project .project-detail__back-btn--bottom');
+                    if (end && end.getBoundingClientRect().top < window.innerHeight) show = false;
+                }
+                btn.classList.toggle('is-visible', show);
+            };
+            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            btn.addEventListener('click', () => { btn.classList.remove('is-visible'); navigateTo('works'); });
+        })();
 
         document.addEventListener('click', (e) => {
             const pageLink = e.target.closest('[data-page]');
