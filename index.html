@@ -3,6 +3,13 @@
 <html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
+    <script>
+        // Enlace directo a una sección o proyecto: no mostrar la portada mientras carga
+        if (/^\/(proyectos|sobre-mi)(\/|$)/.test(location.pathname)) {
+            document.documentElement.classList.add('is-routing');
+            setTimeout(function () { document.documentElement.classList.remove('is-routing'); }, 4000);
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luis "Roko" Arraez — Senior Product Designer &amp; UX/UI Specialist</title>
     <meta name="description" content="Portafolio de Luis &quot;Roko&quot; Arraez, Senior Product Designer en Chile: diseño UX/UI, branding, sistemas de diseño y desarrollo frontend.">
@@ -1012,6 +1019,7 @@
 
         .page { display: none; min-height: 100vh; }
         .page.is-active { display: block; }
+        .is-routing .page { visibility: hidden; }
 
         /* ═══════════════════════════════════════════════════════════════════
            FLOATING MENU
@@ -3424,7 +3432,7 @@ img.gallery-real-img,
     </div>
 
     <!-- Header Logo (Floating) - Extracted from original Illustrator SVG -->
-    <a href="#" class="floating-logo-container" data-cursor="hover" data-page="home">
+    <a href="/" class="floating-logo-container" data-cursor="hover" data-page="home">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-706 120 142 142" class="floating-logo-svg">
           <!-- Teal outer ring -->
           <circle cx="-634.9" cy="191.2" r="66" fill="none" stroke="#02A5A8" stroke-width="6.5"/>
@@ -3491,9 +3499,9 @@ img.gallery-real-img,
 
     <nav class="floating-menu-overlay" id="menuOverlay" aria-label="Menú principal">
         <div class="floating-menu-links">
-            <a href="#" class="floating-menu-link" data-cursor="hover" data-page="home">Home</a>
-            <a href="#" class="floating-menu-link" data-cursor="hover" data-page="works">Works</a>
-            <a href="#" class="floating-menu-link" data-cursor="hover" data-page="bio">System Bio</a>
+            <a href="/" class="floating-menu-link" data-cursor="hover" data-page="home">Home</a>
+            <a href="/proyectos" class="floating-menu-link" data-cursor="hover" data-page="works">Works</a>
+            <a href="/sobre-mi" class="floating-menu-link" data-cursor="hover" data-page="bio">System Bio</a>
             <a href="#" class="floating-menu-link" data-cursor="hover" data-section="services">Servicios</a>
             <a href="#" class="floating-menu-link" data-cursor="hover" data-section="contact">Contact</a>
         </div>
@@ -3620,7 +3628,7 @@ img.gallery-real-img,
                 </div>
 
                 <div class="scroll-reveal" style="margin-top: 48px;">
-                    <a href="#" class="cta-button" data-page="bio" data-cursor="hover">Ver más →</a>
+                    <a href="/sobre-mi" class="cta-button" data-page="bio" data-cursor="hover">Ver más →</a>
                 </div>
             </div>
         </section>
@@ -3662,7 +3670,7 @@ img.gallery-real-img,
                         </button>
                     </div>
                 </div>
-                <a href="#" class="works-preview__link" data-cursor="hover" data-page="works">Ver todos <span class="arrow">→</span></a>
+                <a href="/proyectos" class="works-preview__link" data-cursor="hover" data-page="works">Ver todos <span class="arrow">→</span></a>
             </div>
 
             <!-- Home Projects Category Filters -->
@@ -3676,7 +3684,7 @@ img.gallery-real-img,
                 <div class="category-block__header" data-cursor="view" data-color="purple" style="cursor: pointer;">
                     <div class="category-block__dot category-block__dot--purple"></div>
                     <span class="category-block__name">Diseño Gráfico</span>
-                    <a href="#" class="category-block__link" data-cursor="hover" data-page="works" data-filter="grafico">Ver todos →</a>
+                    <a href="/proyectos?categoria=diseno-grafico" class="category-block__link" data-cursor="hover" data-page="works" data-filter="grafico">Ver todos →</a>
                 </div>
                 <div class="category-block__grid" data-view="grid">
                 <article class="project-card" data-cursor="view" data-project="farmacia-centro" data-color="purple">
@@ -3894,7 +3902,7 @@ img.gallery-real-img,
                 <div class="category-block__header" data-cursor="view" data-color="turquoise" style="cursor: pointer;">
                     <div class="category-block__dot category-block__dot--turquoise"></div>
                     <span class="category-block__name">Diseño UX / UI</span>
-                    <a href="#" class="category-block__link" data-cursor="hover" data-page="works" data-filter="uxui">Ver todos →</a>
+                    <a href="/proyectos?categoria=ux-ui" class="category-block__link" data-cursor="hover" data-page="works" data-filter="uxui">Ver todos →</a>
                 </div>
                 <div class="category-block__grid" data-view="grid">
                                                                 <article class="project-card project-card--turquoise" data-cursor="view" data-project="colmena" data-color="turquoise">
@@ -4047,7 +4055,7 @@ img.gallery-real-img,
             </div>
 
             <div class="scroll-reveal" style="text-align: center; margin-top: 48px;">
-                <a href="#" class="cta-button" data-cursor="hover" data-page="works">Ver todos los proyectos →</a>
+                <a href="/proyectos" class="cta-button" data-cursor="hover" data-page="works">Ver todos los proyectos →</a>
             </div>
         </section>
 
@@ -4317,7 +4325,7 @@ img.gallery-real-img,
 
         <footer class="roko-footer">
             <span class="roko-footer__copy">© 2026 Luis "Roko" Arraez</span>
-            <nav class="roko-footer__nav"><a href="#" data-cursor="hover" data-page="home">Home</a><a href="#" data-cursor="hover" data-page="works">Works</a><a href="#" data-cursor="hover" data-section="contact">Contact</a><a href="/prototipos" data-cursor="hover">Prototipos</a></nav>
+            <nav class="roko-footer__nav"><a href="/" data-cursor="hover" data-page="home">Home</a><a href="/proyectos" data-cursor="hover" data-page="works">Works</a><a href="#" data-cursor="hover" data-section="contact">Contact</a><a href="/prototipos" data-cursor="hover">Prototipos</a></nav>
             <span class="roko-footer__status">System_Ready // Status: <span class="roko-footer__online">Online</span></span>
         </footer>
     </div>
@@ -4404,7 +4412,7 @@ img.gallery-real-img,
                 </section>
             </div>
         </div>
-        <footer class="roko-footer"><span class="roko-footer__copy">© 2026 Luis "Roko" Arraez</span><nav class="roko-footer__nav"><a href="#" data-cursor="hover" data-page="home">Home</a><a href="#" data-cursor="hover" data-page="works">Works</a></nav><span class="roko-footer__status">System_Ready // Status: <span class="roko-footer__online">Online</span></span></footer>
+        <footer class="roko-footer"><span class="roko-footer__copy">© 2026 Luis "Roko" Arraez</span><nav class="roko-footer__nav"><a href="/" data-cursor="hover" data-page="home">Home</a><a href="/proyectos" data-cursor="hover" data-page="works">Works</a></nav><span class="roko-footer__status">System_Ready // Status: <span class="roko-footer__online">Online</span></span></footer>
     </div>
 
     <!-- PAGE: SYSTEM BIO -->
@@ -4756,8 +4764,8 @@ img.gallery-real-img,
             <footer class="roko-footer">
                 <span class="roko-footer__copy">© 2026 Luis "Roko" Arraez</span>
                 <nav class="roko-footer__nav">
-                    <a href="#" data-cursor="hover" data-page="home">Home</a>
-                    <a href="#" data-cursor="hover" data-page="works">Works</a>
+                    <a href="/" data-cursor="hover" data-page="home">Home</a>
+                    <a href="/proyectos" data-cursor="hover" data-page="works">Works</a>
                 </nav>
                 <span class="roko-footer__status">System_Ready // Status: <span class="roko-footer__online">Online</span></span>
             </footer>
@@ -5770,7 +5778,7 @@ img.gallery-real-img,
         // Breadcrumbs Click Delegation Handler
         document.body.addEventListener('click', (e) => {
             const breadcrumbLink = e.target.closest('.breadcrumb-link');
-            if (breadcrumbLink) {
+            if (breadcrumbLink && !opensNewTab(e)) {
                 e.preventDefault();
                 const page = breadcrumbLink.dataset.breadcrumb;
                 const filter = breadcrumbLink.dataset.filter || null;
@@ -5780,53 +5788,164 @@ img.gallery-real-img,
             }
         });
 
-        function navigateTo(pageId, filter = null) {
-            if (pageId === currentPage && !filter) return;
-            pageTransition.classList.add('is-active');
-            setTimeout(() => {
-                document.querySelectorAll('.page').forEach(p => p.classList.remove('is-active'));
-                document.getElementById(`page-${pageId}`).classList.add('is-active');
-                currentPage = pageId;
-                
-                // Toggle subpage class
-                if (pageId === 'home') {
-                    document.body.classList.remove('is-subpage');
-                    backButton.style.display = 'none';
+        // ───────────────────────────────────────────────────────────────
+        // RUTAS: cada vista tiene su URL y "atrás" vuelve a la anterior
+        //   /   /proyectos   /proyectos?categoria=ux-ui   /proyectos/<id>   /sobre-mi
+        // El servidor debe devolver index.html en esas direcciones (ver .htaccess).
+        // ───────────────────────────────────────────────────────────────
+        const FILTER_SLUGS = { grafico: 'diseno-grafico', uxui: 'ux-ui' };
+        const BASE_TITLE = document.title;
+        // En la vista previa local (?ver=...) no se toca la dirección
+        const routesEnabled = location.protocol !== 'file:' && !new URLSearchParams(location.search).has('ver');
+        const scrollPositions = (() => { try { return JSON.parse(sessionStorage.getItem('scrollPositions')) || {}; } catch { return {}; } })();
+        let currentRoute = { page: 'home' };
+        let routeKey = null;
+        let isSwappingPage = false;
+        let swapTimer = 0;
+        let cancelScrollRestore = () => {};
+
+        function routeUrl(route) {
+            if (route.page === 'project') return `/proyectos/${route.id}`;
+            if (route.page === 'works') return '/proyectos' + (FILTER_SLUGS[route.filter] ? `?categoria=${FILTER_SLUGS[route.filter]}` : '');
+            if (route.page === 'bio') return '/sobre-mi';
+            return '/';
+        }
+
+        function parseRoute() {
+            const path = location.pathname.replace(/\/+$/, '');
+            if (path === '/sobre-mi') return { page: 'bio' };
+            const match = path.match(/^\/proyectos(?:\/([^/]+))?$/);
+            if (!match) return { page: 'home' };
+            const id = match[1];
+            if (id && Object.hasOwn(projects, id) && !projects[id].hidden) return { page: 'project', id };
+            const slug = new URLSearchParams(location.search).get('categoria');
+            const filter = Object.keys(FILTER_SLUGS).find(key => FILTER_SLUGS[key] === slug) || 'all';
+            return { page: 'works', filter };
+        }
+
+        const newRouteKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+        // mode: 'push' (nueva entrada), 'replace' (misma entrada) o 'none' (atrás/adelante)
+        function writeHistory(route, mode) {
+            if (!routesEnabled || mode === 'none') return;
+            try {
+                if (mode === 'replace') {
+                    routeKey = routeKey || newRouteKey();
+                    history.replaceState({ key: routeKey, from: history.state?.from || null }, '', routeUrl(route));
                 } else {
-                    document.body.classList.add('is-subpage');
-                    backButton.style.display = 'flex';
+                    routeKey = newRouteKey();
+                    history.pushState({ key: routeKey, from: currentRoute.page }, '', routeUrl(route));
                 }
-                
-                window.scrollTo(0, 0);
-                if (pageId === 'works' && filter) { applyFilter(filter); } else if (pageId === 'works') { applyFilter('all'); }
-                initScrollReveal();
-                setTimeout(() => pageTransition.classList.remove('is-active'), 100);
+            } catch (err) { /* sin historial, el sitio sigue funcionando */ }
+        }
+
+        function updateTitle(route) {
+            const names = { works: 'Proyectos', bio: 'Sobre mí' };
+            const name = route.page === 'project' ? projects[route.id].title : names[route.page];
+            document.title = name ? `${name} — Roko Arraez` : BASE_TITLE;
+        }
+
+        // Las imágenes cargan tarde: insistir hasta alcanzar la altura guardada, salvo que la persona ya se mueva
+        function restoreScroll(top) {
+            cancelScrollRestore();
+            const go = () => window.scrollTo({ top, behavior: 'instant' });
+            go();
+            if (!top) return;
+            const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+            const started = performance.now();
+            let active = true;
+            const stop = () => { active = false; events.forEach(evt => window.removeEventListener(evt, stop)); };
+            const step = () => {
+                if (!active) return;
+                if (Math.abs(window.scrollY - top) > 2) go();
+                if (performance.now() - started > 1500) stop(); else requestAnimationFrame(step);
+            };
+            events.forEach(evt => window.addEventListener(evt, stop, { passive: true }));
+            cancelScrollRestore = stop;
+            requestAnimationFrame(step);
+        }
+
+        function showRoute(route, top = 0) {
+            if (route.page === 'project') renderProjectDetail(route.id);
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('is-active'));
+            document.getElementById(`page-${route.page}`).classList.add('is-active');
+            currentPage = route.page;
+            document.body.classList.toggle('is-subpage', route.page !== 'home');
+            // La ficha de proyecto trae su propio botón de volver
+            backButton.style.display = (route.page === 'works' || route.page === 'bio') ? 'flex' : 'none';
+            if (route.page === 'works') applyFilter(route.filter || 'all');
+            restoreScroll(top);
+            initScrollReveal();
+            isSwappingPage = false;
+        }
+
+        function goToRoute(route, { mode = 'push', top = 0, animate = true } = {}) {
+            writeHistory(route, mode);
+            currentRoute = route;
+            updateTitle(route);
+            clearTimeout(swapTimer);
+            cancelScrollRestore();
+            isSwappingPage = true;
+            if (!animate) {
+                pageTransition.classList.remove('is-active');
+                showRoute(route, top);
+                return;
+            }
+            pageTransition.classList.add('is-active');
+            swapTimer = setTimeout(() => {
+                showRoute(route, top);
+                swapTimer = setTimeout(() => pageTransition.classList.remove('is-active'), 100);
             }, 500);
         }
 
-        function navigateToProject(projectId) {
-            renderProjectDetail(projectId);
-            pageTransition.classList.add('is-active');
-            setTimeout(() => {
-                document.querySelectorAll('.page').forEach(p => p.classList.remove('is-active'));
-                document.getElementById('page-project').classList.add('is-active');
-                currentPage = 'project';
-                document.body.classList.add('is-subpage');
-                backButton.style.display = 'none'; // We use the page-project header back button now
-                window.scrollTo(0, 0);
-                initScrollReveal();
-                setTimeout(() => pageTransition.classList.remove('is-active'), 100);
-            }, 500);
+        function navigateTo(pageId, filter = null, options) {
+            if (pageId === currentRoute.page && !filter) return;
+            goToRoute(pageId === 'works' ? { page: 'works', filter: filter || 'all' } : { page: pageId }, options);
         }
 
-        function loadProjectDetail(projectId) {
-            pageTransition.classList.add('is-active');
-            setTimeout(() => {
-                renderProjectDetail(projectId);
-                window.scrollTo(0, 0);
-                initScrollReveal();
-                setTimeout(() => pageTransition.classList.remove('is-active'), 100);
-            }, 500);
+        function navigateToProject(projectId, options) {
+            if (!projects[projectId]) return;
+            goToRoute({ page: 'project', id: projectId }, options);
+        }
+
+        // "Volver": si la vista anterior ya era esa, retrocede y conserva filtro y altura
+        function goBackTo(pageId) {
+            if (routesEnabled && history.state?.from === pageId) history.back();
+            else navigateTo(pageId);
+        }
+
+        // Cambiar de filtro actualiza la dirección sin sumar pasos al historial
+        function setFilter(filter) {
+            applyFilter(filter);
+            currentRoute = { page: 'works', filter };
+            writeHistory(currentRoute, 'replace');
+        }
+
+        // Ctrl/Cmd/Shift + clic: dejar que el navegador abra otra pestaña
+        const opensNewTab = (e) => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
+
+        function initRoutes() {
+            if (routesEnabled) {
+                if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+                window.addEventListener('scroll', () => { if (!isSwappingPage && routeKey) scrollPositions[routeKey] = Math.round(window.scrollY); }, { passive: true });
+                window.addEventListener('pagehide', () => { try { sessionStorage.setItem('scrollPositions', JSON.stringify(scrollPositions)); } catch { /* sin almacenamiento */ } });
+                window.addEventListener('popstate', (e) => {
+                    closeMenu();
+                    routeKey = e.state?.key || null;
+                    goToRoute(parseRoute(), { mode: 'none', top: scrollPositions[routeKey] || 0, animate: false });
+                });
+                const route = parseRoute();
+                routeKey = history.state?.key || newRouteKey();
+                const top = scrollPositions[routeKey] || 0;
+                if (route.page === 'home') {
+                    // Conservar la dirección tal cual (parámetros de campañas, anclas)
+                    try { history.replaceState({ key: routeKey, from: history.state?.from || null }, ''); } catch { /* sin historial */ }
+                    if (top) restoreScroll(top);
+                } else {
+                    goToRoute(route, { mode: 'replace', top, animate: false });
+                }
+            }
+            document.documentElement.classList.remove('is-routing');
         }
 
         function renderProjectDetail(projectId) {
@@ -5999,15 +6118,15 @@ img.gallery-real-img,
                         <nav class="project-detail__breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: 20px;">
                             <ol style="list-style: none; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;">
                                 <li>
-                                    <a href="#" class="breadcrumb-link" data-breadcrumb="home" data-cursor="hover" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s ease;">Home</a>
+                                    <a href="/" class="breadcrumb-link" data-breadcrumb="home" data-cursor="hover" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s ease;">Home</a>
                                 </li>
                                 <li style="opacity: 0.3; user-select: none;">/</li>
                                 <li>
-                                    <a href="#" class="breadcrumb-link" data-breadcrumb="works" data-filter="all" data-cursor="hover" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s ease;">Proyectos</a>
+                                    <a href="/proyectos" class="breadcrumb-link" data-breadcrumb="works" data-filter="all" data-cursor="hover" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s ease;">Proyectos</a>
                                 </li>
                                 <li style="opacity: 0.3; user-select: none;">/</li>
                                 <li>
-                                    <a href="#" class="breadcrumb-link" data-breadcrumb="works" data-filter="${color === 'turquoise' ? 'uxui' : 'grafico'}" data-cursor="hover" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s ease;">${escapeHTML(project.category || (color === 'turquoise' ? 'Diseño UX/UI' : 'Diseño Gráfico'))}</a>
+                                    <a href="${routeUrl({ page: 'works', filter: color === 'turquoise' ? 'uxui' : 'grafico' })}" class="breadcrumb-link" data-breadcrumb="works" data-filter="${color === 'turquoise' ? 'uxui' : 'grafico'}" data-cursor="hover" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s ease;">${escapeHTML(project.category || (color === 'turquoise' ? 'Diseño UX/UI' : 'Diseño Gráfico'))}</a>
                                 </li>
                                 <li style="opacity: 0.3; user-select: none;">/</li>
                                 <li>
@@ -6082,7 +6201,7 @@ img.gallery-real-img,
 
                     <nav class="pagination project-detail__pagination scroll-reveal">
                         <!-- Navegación: ANTERIOR / SIGUIENTE con nombres de proyectos -->
-                        <a href="#" class="pagination-link pagination-link--prev" data-target-id="${prevId}" data-cursor="hover">
+                        <a href="${routeUrl({ page: 'project', id: prevId })}" class="pagination-link pagination-link--prev" data-target-id="${prevId}" data-cursor="hover">
                             <div class="pagination-thumb-container">
                                 ${prevThumb ? `<img class="pagination-thumb" src="${escapeHTML(prevThumb)}" alt="" loading="lazy">` : `<span class="pagination-thumb pagination-thumb--empty" aria-hidden="true">${escapeHTML(initialsOf(prevName))}</span>`}
                             </div>
@@ -6092,7 +6211,7 @@ img.gallery-real-img,
                             </div>
                         </a>
                         <div class="pagination-divider">|</div>
-                        <a href="#" class="pagination-link pagination-link--next" data-target-id="${nextId}" data-cursor="hover">
+                        <a href="${routeUrl({ page: 'project', id: nextId })}" class="pagination-link pagination-link--next" data-target-id="${nextId}" data-cursor="hover">
                             <div class="pagination-text-container">
                                 <span class="pagination-label">Siguiente →</span>
                                 <span class="pagination-name">${escapeHTML(nextName)}</span>
@@ -6123,17 +6242,18 @@ img.gallery-real-img,
             container.querySelectorAll('.project-detail__back-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    navigateTo('works');
+                    goBackTo('works');
                 });
             });
 
             // Bind pagination clicks
             container.querySelectorAll('.pagination-link').forEach(link => {
                 link.addEventListener('click', (e) => {
+                    if (opensNewTab(e)) return;
                     e.preventDefault();
                     const targetId = link.dataset.targetId;
                     if (targetId) {
-                        loadProjectDetail(targetId);
+                        navigateToProject(targetId);
                     }
                 });
             });
@@ -6150,8 +6270,8 @@ img.gallery-real-img,
             sections.forEach(section => { if (filter === 'all') { section.classList.remove('is-hidden'); } else { section.classList.toggle('is-hidden', section.dataset.category !== filter); } });
         }
 
-        document.querySelectorAll('.filter-tab[data-filter]').forEach(tab => { tab.addEventListener('click', () => { applyFilter(tab.dataset.filter); }); });
-        backButton.addEventListener('click', () => navigateTo(currentPage === 'project' ? 'works' : 'home'));
+        document.querySelectorAll('.filter-tab[data-filter]').forEach(tab => { tab.addEventListener('click', () => { setFilter(tab.dataset.filter); }); });
+        backButton.addEventListener('click', () => goBackTo(currentPage === 'project' ? 'works' : 'home'));
 
         // Botón flotante "Volver a proyectos": aparece al bajar por una ficha y se esconde junto al botón del final
         (() => {
@@ -6169,12 +6289,12 @@ img.gallery-real-img,
             };
             window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
             window.addEventListener('resize', update, { passive: true });
-            btn.addEventListener('click', () => { btn.classList.remove('is-visible'); navigateTo('works'); });
+            btn.addEventListener('click', () => { btn.classList.remove('is-visible'); goBackTo('works'); });
         })();
 
         document.addEventListener('click', (e) => {
             const pageLink = e.target.closest('[data-page]');
-            if (pageLink && !e.target.closest('.project-card')) { e.preventDefault(); closeMenu(); const filter = pageLink.dataset.filter || null; navigateTo(pageLink.dataset.page, filter); }
+            if (pageLink && !e.target.closest('.project-card') && !opensNewTab(e)) { e.preventDefault(); closeMenu(); const filter = pageLink.dataset.filter || null; navigateTo(pageLink.dataset.page, filter); }
             const sectionLink = e.target.closest('[data-section]');
             if (sectionLink) { e.preventDefault(); closeMenu(); if (currentPage !== 'home') { navigateTo('home'); setTimeout(() => { const section = document.getElementById(sectionLink.dataset.section); if (section) section.scrollIntoView({ behavior: 'smooth' }); }, 600); } else { const section = document.getElementById(sectionLink.dataset.section); if (section) section.scrollIntoView({ behavior: 'smooth' }); } }
             
@@ -6195,7 +6315,7 @@ img.gallery-real-img,
                 e.preventDefault();
                 const section = worksHeader.closest('.works-page__section');
                 if (section && section.dataset.category) {
-                    applyFilter(section.dataset.category);
+                    setFilter(section.dataset.category);
                 }
             }
         });
@@ -6690,6 +6810,8 @@ img.gallery-real-img,
             window.addEventListener(evt, initDeferredThirdPartyScripts, { passive: true, once: true });
         });
         setTimeout(initDeferredThirdPartyScripts, 4000);
+
+        initRoutes();
     </script>
 </body>
 </html>

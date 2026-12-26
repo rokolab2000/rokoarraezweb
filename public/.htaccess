@@ -14,6 +14,8 @@
     # /index.html -> / (evita contenido duplicado)
     RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
     RewriteRule ^index\.html$ / [L,R=301]
+    # Secciones y proyectos con URL propia: las resuelve index.html
+    RewriteRule ^(proyectos(/[a-z0-9-]+)?|sobre-mi)/?$ /index.html [L]
 </IfModule>
 
 # ----------------------------------------------------------------------
