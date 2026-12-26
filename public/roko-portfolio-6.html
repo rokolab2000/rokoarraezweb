@@ -792,7 +792,7 @@
         .theme-toggle {
             position: fixed;
             top: 24px;
-            right: 140px;
+            right: 156px;
             z-index: 150;
             width: 48px;
             height: 48px;
@@ -2174,9 +2174,6 @@
             .project-detail__header {
                 padding: 16px 20px;
             }
-            .project-detail__status {
-                display: none;
-            }
         }
 
         .project-detail__back-btn {
@@ -2203,17 +2200,18 @@
             border-color: var(--text-primary);
         }
 
+        /* Cabecera de la ficha: en escritorio va a la derecha del logo flotante; en móvil, texto corto para no chocar con el botón de tema */
+        @media (min-width: 769px) {
+            .project-detail__header .project-detail__back-btn { min-height: 48px; padding: 8px 20px; margin-left: 216px; }
+        }
+        @media (max-width: 768px) {
+            .project-detail__header .project-detail__back-btn { min-height: 44px; padding: 8px 16px; }
+            .project-detail__header .back-btn-prefix { display: none; }
+        }
+
         .back-btn-icon {
             width: 14px;
             height: 14px;
-        }
-
-        .project-detail__status {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--text-muted);
         }
 
         .project-detail__main {
@@ -6020,12 +6018,11 @@ img.gallery-real-img,
             
             container.innerHTML = `
                 <header class="project-detail__header">
-                    <!-- Navegación con botón MENU y estado del sistema -->
-                    <button class="project-detail__back-btn" data-cursor="hover">
+                    <!-- Volver al listado -->
+                    <button class="project-detail__back-btn" aria-label="Volver a Proyectos" data-cursor="hover">
                         <svg class="back-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                        <span>Volver a Proyectos</span>
+                        <span><span class="back-btn-prefix">Volver a </span>Proyectos</span>
                     </button>
-                    <span class="project-detail__status">System_Ready // Status: <span class="roko-footer__online">Online</span></span>
                 </header>
 
                 <main class="project-detail__main">
