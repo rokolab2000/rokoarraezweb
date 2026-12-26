@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rokoarraez.com/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://rokoarraez.com/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://rokoarraez.com/roko_bio_avatar.jpg</image:loc></image:image>
     <image:image><image:loc>https://rokoarraez.com/crowds-login.webp</image:loc></image:image>
@@ -14,5 +14,6 @@
     <image:image><image:loc>https://rokoarraez.com/cosecha-latina-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://rokoarraez.com/farmacia-centro-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://rokoarraez.com/colmena-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://rokoarraez.com/tr-consultores-cover.webp</image:loc></image:image>
   </url>
 </urlset>
