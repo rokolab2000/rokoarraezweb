@@ -856,67 +856,6 @@
         }
 
         /* ═══════════════════════════════════════════════════════════════════
-           AUDIO TOGGLE BUTTON
-           ═══════════════════════════════════════════════════════════════════ */
-        .audio-toggle {
-            position: fixed;
-            top: 24px;
-            right: 196px;
-            z-index: 150;
-            width: 48px;
-            height: 48px;
-            border: 1px solid var(--border-base);
-            border-radius: 50%;
-            background: var(--bg-surface);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease, background var(--transition-theme), border-color var(--transition-theme);
-            backdrop-filter: blur(12px);
-            cursor: pointer;
-            outline: none;
-        }
-
-        .audio-toggle:hover {
-            transform: scale(1.1);
-            border-color: var(--text-muted);
-        }
-
-        /* Equalizer Animation Bars */
-        .sound-waves {
-            display: flex;
-            align-items: flex-end;
-            gap: 3px;
-            width: 18px;
-            height: 14px;
-        }
-
-        .sound-waves .bar {
-            width: 2px;
-            height: 100%;
-            background-color: var(--text-primary);
-            border-radius: 1px;
-            transition: background-color var(--transition-theme);
-            animation: bounce 0.8s ease-in-out infinite alternate;
-            animation-play-state: paused;
-            transform-origin: bottom;
-        }
-
-        .sound-waves .bar:nth-child(1) { animation-delay: 0.1s; transform: scaleY(0.4); }
-        .sound-waves .bar:nth-child(2) { animation-delay: 0.4s; transform: scaleY(1.0); }
-        .sound-waves .bar:nth-child(3) { animation-delay: 0.2s; transform: scaleY(0.7); }
-        .sound-waves .bar:nth-child(4) { animation-delay: 0.5s; transform: scaleY(0.5); }
-
-        .audio-toggle.is-playing .sound-waves .bar {
-            animation-play-state: running;
-        }
-
-        @keyframes bounce {
-            0% { transform: scaleY(0.3); }
-            100% { transform: scaleY(1.1); }
-        }
-
-        /* ═══════════════════════════════════════════════════════════════════
            CUSTOM CURSOR
            ═══════════════════════════════════════════════════════════════════ */
         .roko-cursor { 
@@ -1133,12 +1072,6 @@
             .theme-toggle {
                 top: 20px;
                 right: 132px;
-                width: 40px;
-                height: 40px;
-            }
-            .audio-toggle {
-                top: 20px;
-                right: 184px;
                 width: 40px;
                 height: 40px;
             }
@@ -3519,16 +3452,6 @@ img.gallery-real-img,
         <span class="floating-logo-text">LUIS ROKO ARRAEZ</span>
     </a>
 
-    <!-- Audio Toggle Button -->
-    <button class="audio-toggle" id="audioToggle" data-cursor="hover" aria-label="Toggle background music">
-        <div class="sound-waves">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
-    </button>
-
     <!-- Theme Toggle Button -->
     <button class="theme-toggle" id="themeToggle" data-cursor="hover" aria-label="Toggle theme">
         <div class="theme-toggle__icon">
@@ -4887,95 +4810,6 @@ img.gallery-real-img,
                 updateParticleColors(newTheme);
             }
         });
-
-        // ═══════════════════════════════════════════════════════════════════
-        // AUDIO PLAYER & CONTROLLER
-        // ═══════════════════════════════════════════════════════════════════
-        const audioToggle = document.getElementById('audioToggle');
-        
-        // Define audio track. Try local file first, fallback to a beautiful public ambient track.
-        const audioPath = '/audio/ambient-bg.mp3';
-        const fallbackUrl = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3';
-        
-        let audio = new Audio();
-        audio.loop = true;
-        audio.volume = 0; // Start at 0 for fade-in
-        
-        // Set source
-        audio.src = audioPath;
-        
-        // Handle source error (e.g. if local file doesn't exist yet)
-        audio.addEventListener('error', (e) => {
-            if (audio.src.includes(audioPath)) {
-                console.log('Local audio file not found, loading fallback ambient track...');
-                audio.src = fallbackUrl;
-                if (localStorage.getItem('roko-audio-playing') === 'true') {
-                    playAudio();
-                }
-            }
-        });
-
-        let isPlaying = false;
-        let fadeInterval = null;
-
-        function playAudio() {
-            if (fadeInterval) clearInterval(fadeInterval);
-            isPlaying = true;
-            audioToggle.classList.add('is-playing');
-            localStorage.setItem('roko-audio-playing', 'true');
-            
-            audio.play().then(() => {
-                // Fade in volume smoothly
-                fadeInterval = setInterval(() => {
-                    if (audio.volume < 0.25) {
-                        audio.volume = Math.min(0.25, audio.volume + 0.02);
-                    } else {
-                        clearInterval(fadeInterval);
-                    }
-                }, 50);
-            }).catch(err => {
-                console.log('Autoplay blocked by browser, waiting for user interaction.');
-                audioToggle.classList.remove('is-playing');
-                isPlaying = false;
-            });
-        }
-
-        function pauseAudio() {
-            if (fadeInterval) clearInterval(fadeInterval);
-            isPlaying = false;
-            audioToggle.classList.remove('is-playing');
-            localStorage.setItem('roko-audio-playing', 'false');
-            
-            // Fade out volume smoothly before pausing
-            fadeInterval = setInterval(() => {
-                if (audio.volume > 0.02) {
-                    audio.volume = Math.max(0, audio.volume - 0.02);
-                } else {
-                    audio.volume = 0;
-                    audio.pause();
-                    clearInterval(fadeInterval);
-                }
-            }, 50);
-        }
-
-        audioToggle.addEventListener('click', () => {
-            if (isPlaying) {
-                pauseAudio();
-            } else {
-                playAudio();
-            }
-        });
-
-        // Autoplay on first click/interaction if they had music playing previously
-        const handleFirstInteraction = () => {
-            if (localStorage.getItem('roko-audio-playing') === 'true') {
-                playAudio();
-            }
-            window.removeEventListener('click', handleFirstInteraction);
-            window.removeEventListener('keydown', handleFirstInteraction);
-        };
-        window.addEventListener('click', handleFirstInteraction);
-        window.addEventListener('keydown', handleFirstInteraction);
 
         // ═══════════════════════════════════════════════════════════════════
         // PROJECT DATA
